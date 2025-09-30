@@ -2,8 +2,13 @@ import 'package:client/core/theme/app_pallete.dart';
 import 'package:flutter/material.dart';
 
 class AuthGradientButton extends StatelessWidget {
-  final VoidCallback? callback;
-  const AuthGradientButton({super.key, this.callback});
+  final String text;
+  final VoidCallback callback;
+  const AuthGradientButton({
+    super.key,
+    required this.callback,
+    required this.text,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +24,7 @@ class AuthGradientButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: callback,
         child: Text(
-          "Sign Up",
+          text,
           style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
         ),
         style: ElevatedButton.styleFrom(

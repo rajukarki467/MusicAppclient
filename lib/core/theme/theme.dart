@@ -12,6 +12,7 @@ class AppTheme {
       contentPadding: const EdgeInsets.all(27),
       enabledBorder: _border(Pallete.borderColor),
       focusedBorder: _border(Pallete.gradient2),
+      errorBorder: _border(Pallete.errorColor),
     ),
   );
 }
