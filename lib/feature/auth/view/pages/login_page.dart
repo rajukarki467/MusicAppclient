@@ -1,8 +1,10 @@
 import 'package:client/core/theme/app_pallete.dart';
+import 'package:client/feature/auth/repositories/auth_remote_repositories.dart';
 import 'package:client/feature/auth/view/pages/signup_page.dart';
 import 'package:client/feature/auth/view/widgets/auth_gradient_button.dart';
 import 'package:client/feature/auth/view/widgets/custom_field.dart';
 import 'package:flutter/material.dart';
+import 'package:fpdart/fpdart.dart';
 
 class LoginPage extends StatefulWidget {
   static route() => MaterialPageRoute(builder: (context) => LoginPage());
@@ -55,8 +57,17 @@ class _LoginPageState extends State<LoginPage> {
                   const SizedBox(height: 20),
                   AuthGradientButton(
                     text: "Log In",
-                    callback: () {
-                      if (_formKey.currentState!.validate()) {}
+                    callback: () async {
+                      if (_formKey.currentState!.validate()) {
+                        final res = await AuthRemoteRepositories().login(
+                          email: emailController.text,
+                          password: passwordController.text,
+                        );
+                        final val = switch (res) {
+                          Left(value: final l) => l,
+                          Right(value: final r) => r,
+                        };
+                      }
                     },
                   ),
                   const SizedBox(height: 15),
