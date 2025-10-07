@@ -6,6 +6,7 @@ import 'package:client/feature/auth/view/pages/signup_page.dart';
 import 'package:client/feature/auth/view/widgets/auth_gradient_button.dart';
 import 'package:client/feature/auth/view/widgets/custom_field.dart';
 import 'package:client/feature/auth/viewModel/auth_viewmodel.dart';
+import 'package:client/feature/home/view/pages/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fpdart/fpdart.dart';
@@ -32,14 +33,17 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    final isLoading = ref.watch(authViewModelProvider)?.isLoading == true;
+    final isLoading = ref.watch(
+      authViewModelProvider.select((val) => val?.isLoading == true),
+    );
 
     ref.listen(authViewModelProvider, (_, next) {
       next?.when(
         data: (data) {
-          Navigator.pushReplacement(
+          Navigator.pushAndRemoveUntil(
             context,
-            MaterialPageRoute(builder: (context) => const SignupPage()),
+            MaterialPageRoute(builder: (context) => const HomePage()),
+            (_) => false,
           );
         },
         error: (error, st) {
@@ -90,6 +94,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                     email: emailController.text,
                                     password: passwordController.text,
                                   );
+                            } else {
+                              showSnackBar(context, 'Missing fields!');
                             }
                           },
                         ),

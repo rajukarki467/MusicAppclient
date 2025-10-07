@@ -55,4 +55,4 @@ final class AuthRemoteRepositoriesProvider
 }
 
 String _$authRemoteRepositoriesHash() =>
-    r'18c0df272073e6af4d7c4f13f656aeaa7b554030';
+    r'1623ea8d6e80f735d8b54bbed853aff3aeab0a6c';
