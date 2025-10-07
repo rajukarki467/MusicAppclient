@@ -4,7 +4,7 @@ import 'package:client/core/widgets/loader.dart';
 import 'package:client/feature/auth/repositories/auth_remote_repositories.dart';
 import 'package:client/feature/auth/view/pages/signup_page.dart';
 import 'package:client/feature/auth/view/widgets/auth_gradient_button.dart';
-import 'package:client/feature/auth/view/widgets/custom_field.dart';
+import 'package:client/core/widgets/custom_field.dart';
 import 'package:client/feature/auth/viewModel/auth_viewmodel.dart';
 import 'package:client/feature/home/view/pages/home_page.dart';
 import 'package:flutter/material.dart';
