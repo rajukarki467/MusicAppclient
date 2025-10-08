@@ -25,8 +25,7 @@ class MyApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       title: 'Music App',
       theme: AppTheme.darkThemeMod,
-      home: UploadSongPage(),
-      // home: currentUser == null ? const LoginPage() : const UploadSongPage(),
+      home: currentUser == null ? const LoginPage() : const UploadSongPage(),
     );
   }
 }
