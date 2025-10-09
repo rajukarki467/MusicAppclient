@@ -14,5 +14,8 @@ class AppTheme {
       focusedBorder: _border(Pallete.gradient2),
       errorBorder: _border(Pallete.errorColor),
     ),
+    bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      backgroundColor: Pallete.backgroundColor,
+    ),
   );
 }

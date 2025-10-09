@@ -8,7 +8,13 @@ String rgbToHex(Color color) {
 }
 
 Color hexToColor(String hex) {
-  return Color(int.parse(hex, radix: 16) + 0xFF000000);
+  if (hex.isEmpty) return Colors.grey; // fallback color
+  hex = hex.replaceAll('#', '').trim();
+  if (hex.isEmpty || !RegExp(r'^[0-9a-fA-F]+$').hasMatch(hex)) {
+    return Colors.grey; // fallback for invalid hex
+  }
+  if (hex.length == 6) hex = 'FF$hex';
+  return Color(int.parse(hex, radix: 16));
 }
 
 void showSnackBar(BuildContext context, String content) {

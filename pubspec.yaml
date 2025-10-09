@@ -43,6 +43,8 @@ dependencies:
   flex_color_picker: ^3.7.1
   file_picker: ^10.3.3
   audio_waveforms: ^1.3.0
+  just_audio: ^0.10.5
+  hive: ^4.0.0-dev.2
 
 dev_dependencies:
   flutter_test:
