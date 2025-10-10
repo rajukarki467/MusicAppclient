@@ -1,5 +1,7 @@
+// ignore_for_file: avoid_public_notifier_properties
 import 'package:client/feature/home/model/song_model.dart';
 import 'package:client/feature/home/repositories/home_local_repository.dart';
+import 'package:just_audio_background/just_audio_background.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:just_audio/just_audio.dart';
 
@@ -17,43 +19,49 @@ class CurrentSongNotifier extends _$CurrentSongNotifier {
     return null;
   }
 
-  Future<void> updateSong(SongModel song) async {
+  void updateSong(SongModel song) async {
     await audioPlayer?.stop();
 
     audioPlayer = AudioPlayer();
-    final audioSource = AudioSource.uri(Uri.parse(song.song_url));
+    final audioSource = AudioSource.uri(
+      Uri.parse(song.song_url),
+      tag: MediaItem(
+        id: song.id,
+        title: song.song_name,
+        artist: song.artist,
+        artUri: Uri.parse(song.thumbnail_url),
+      ),
+    );
     await audioPlayer!.setAudioSource(audioSource);
 
     // Listen for playback completion
-    audioPlayer!.playerStateStream.listen((playerState) {
-      if (playerState.processingState == ProcessingState.completed) {
+    audioPlayer!.playerStateStream.listen((state) {
+      if (state.processingState == ProcessingState.completed) {
         audioPlayer!.seek(Duration.zero);
         audioPlayer!.pause();
         isPlaying = false;
 
-        if (state != null) {
-          state = state!.copyWith(isPlaying: isPlaying);
-        }
+        this.state = this.state?.copyWith(hexCode: this.state?.hexCode);
       }
     });
     _homeLocalRepository.uploadLocalSong(song);
 
     audioPlayer!.play();
     isPlaying = true;
-    state = song.copyWith(isPlaying: isPlaying);
+    state = song;
   }
 
   /// Play or pause toggle
   void playPause() {
     if (isPlaying) {
-      audioPlayer!.pause();
+      audioPlayer?.pause();
     } else {
-      audioPlayer!.play();
+      audioPlayer?.play();
     }
 
     isPlaying = !isPlaying;
 
-    state = state!.copyWith(isPlaying: isPlaying);
+    state = state?.copyWith(hexCode: state?.hexCode);
   }
 
   /// Seek to a specific position

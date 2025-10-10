@@ -10,7 +10,7 @@ class SongModel {
   final String thumbnail_url;
   final String song_url;
   final String hexCode;
-  final bool isPlaying;
+
   SongModel({
     required this.id,
     required this.song_name,
@@ -18,7 +18,6 @@ class SongModel {
     required this.thumbnail_url,
     required this.song_url,
     required this.hexCode,
-    this.isPlaying = false,
   });
 
   SongModel copyWith({
@@ -28,7 +27,6 @@ class SongModel {
     String? thumbnail_url,
     String? song_url,
     String? hexCode,
-    bool? isPlaying,
   }) {
     return SongModel(
       id: id ?? this.id,
@@ -37,7 +35,6 @@ class SongModel {
       thumbnail_url: thumbnail_url ?? this.thumbnail_url,
       song_url: song_url ?? this.song_url,
       hexCode: hexCode ?? this.hexCode,
-      isPlaying: isPlaying ?? this.isPlaying,
     );
   }
 

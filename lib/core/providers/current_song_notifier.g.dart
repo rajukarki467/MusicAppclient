@@ -42,7 +42,7 @@ final class CurrentSongNotifierProvider
 }
 
 String _$currentSongNotifierHash() =>
-    r'8ce1b387d362091a86c79d8af1b828edfee890a3';
+    r'c02c4a9d187fc868c846a08b765bd9db78df2a45';
 
 abstract class _$CurrentSongNotifier extends $Notifier<SongModel?> {
   SongModel? build();
