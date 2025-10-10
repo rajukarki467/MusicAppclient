@@ -41,7 +41,8 @@ class MusicSlab extends ConsumerWidget {
       },
       child: Stack(
         children: [
-          Container(
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 500),
             width: MediaQuery.of(context).size.width - 16,
             padding: EdgeInsets.all(9),
             height: 66,
@@ -116,7 +117,7 @@ class MusicSlab extends ConsumerWidget {
               ],
             ),
           ),
-          StreamBuilder(
+          StreamBuilder<Duration>(
             stream: songNotifier.audioPlayer?.positionStream,
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
@@ -144,7 +145,7 @@ class MusicSlab extends ConsumerWidget {
             },
           ),
           StreamBuilder(
-            stream: songNotifier.audioPlayer!.durationStream,
+            stream: songNotifier.audioPlayer?.durationStream,
             builder: (context, snapshot) {
               return Positioned(
                 bottom: 0,

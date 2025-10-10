@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:client/core/providers/current_user_notifier.dart';
 import 'package:client/core/utils/showSnackBar.dart';
 import 'package:client/feature/home/model/song_model.dart';
+import 'package:client/feature/home/repositories/home_local_repository.dart';
 import 'package:client/feature/home/repositories/home_repositories.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -26,11 +27,15 @@ Future<List<SongModel>> getAllSongs(ref) async {
 
 @riverpod
 class HomeViewModel extends _$HomeViewModel {
-  late HomeRepositories _homeRepositories;
+  late final HomeRepositories _homeRepositories = ref.watch(
+    homeRepositoriesProvider,
+  );
+  late final HomeLocalRepository _homeLocalRepository = ref.watch(
+    homeLocalRepositoryProvider,
+  );
 
   @override
   AsyncValue? build() {
-    _homeRepositories = ref.watch(homeRepositoriesProvider);
     return null;
   }
 
@@ -58,6 +63,10 @@ class HomeViewModel extends _$HomeViewModel {
       ),
       Right(value: final r) => state = AsyncValue.data(r),
     };
-    print(val);
+    // print(val);
+  }
+
+  List<SongModel> getRecentlyPlayedSong() {
+    return _homeLocalRepository.loadSong();
   }
 }

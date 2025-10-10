@@ -80,7 +80,7 @@ final class HomeViewModelProvider
   }
 }
 
-String _$homeViewModelHash() => r'a29fd7f859b317ea542b441c3db7fd8e8d329711';
+String _$homeViewModelHash() => r'3fd1eaa494f5e8ec1f191b57357b2702cc8fea9a';
 
 abstract class _$HomeViewModel extends $Notifier<AsyncValue<dynamic>?> {
   AsyncValue<dynamic>? build();

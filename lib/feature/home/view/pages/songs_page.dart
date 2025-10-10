@@ -1,5 +1,6 @@
 import 'package:client/core/providers/current_song_notifier.dart';
 import 'package:client/core/theme/app_pallete.dart';
+import 'package:client/core/utils/showSnackBar.dart';
 import 'package:client/core/widgets/loader.dart';
 import 'package:client/feature/home/viewmodel/home_viewmodel.dart';
 import 'package:flutter/material.dart';
@@ -10,10 +11,90 @@ class SongsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return SafeArea(
+    final recentlyPlayedSongs = ref
+        .watch(homeViewModelProvider.notifier)
+        .getRecentlyPlayedSong();
+    final currentSong = ref.watch(currentSongProvider);
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 500),
+      decoration: currentSong == null
+          ? null
+          : BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  hexToColor(currentSong.hexCode),
+                  Pallete.transparentColor,
+                ],
+                stops: const [0.0, 0.4],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+            ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const SizedBox(height: 30),
+          Padding(
+            padding: const EdgeInsets.only(left: 16, right: 16, bottom: 36),
+            child: SizedBox(
+              height: 230,
+              child: GridView.builder(
+                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 200,
+                  childAspectRatio: 3,
+                  crossAxisSpacing: 8,
+                  mainAxisSpacing: 8,
+                ),
+                itemCount: recentlyPlayedSongs.length,
+                itemBuilder: (context, index) {
+                  final songs = recentlyPlayedSongs[index];
+                  return GestureDetector(
+                    onTap: () {
+                      ref.read(currentSongProvider.notifier).updateSong(songs);
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Pallete.borderColor,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 56,
+                            padding: EdgeInsets.only(right: 20),
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: NetworkImage(songs.thumbnail_url),
+                                fit: BoxFit.cover,
+                              ),
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(5),
+                                bottomLeft: Radius.circular(5),
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              songs.song_name,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              maxLines: 1,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+
           const Padding(
             padding: EdgeInsets.all(12.0),
             child: Text(
